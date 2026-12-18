@@ -1,0 +1,44 @@
+{% assign recent = site.data.publications | where_exp: 'paper', 'paper.online_date' | sort: 'online_date' | reverse | slice: 0, 5 %}
+{% if recent.size > 0 %}
+  {% assign publications_url = '/publications/' %}
+  {% if page.lang == 'zh' %}{% assign publications_url = '/zh/publications/' %}{% endif %}
+  <section class="recent-publication" aria-labelledby="recent-paper-heading" aria-roledescription="{% if page.lang == 'zh' %}轮播{% else %}slideshow{% endif %}">
+    <div class="section-heading">
+      <h2 id="recent-paper-heading">{% if page.lang == 'zh' %}最新在线论文{% else %}Latest online publications{% endif %}</h2>
+      <a href="{{ publications_url | relative_url }}">{% if page.lang == 'zh' %}查看全部论文{% else %}All publications{% endif %}</a>
+    </div>
+    <div class="recent-track">
+      {% for paper in recent %}
+        {% assign title = paper.title %}
+        {% assign caption = paper.figure_caption %}
+        {% if page.lang == 'zh' %}
+          {% assign title = paper.title_zh | default: paper.title %}
+          {% assign caption = paper.figure_caption_zh | default: paper.figure_caption %}
+        {% endif %}
+        <a class="recent-slide" href="{{ publications_url | relative_url }}#paper-{{ paper.id | escape }}">
+          <img src="{{ paper.figure | relative_url }}" alt="{{ caption | escape }}" loading="lazy" decoding="async">
+          <div class="recent-copy">
+            <time datetime="{{ paper.online_date }}">{{ paper.online_date }}</time>
+            <h3>{{ title | escape }}</h3>
+            <em lang="en">{{ paper.journal | escape }}</em>
+            <span class="text-link">{% if page.lang == 'zh' %}查看论文详情{% else %}View publication{% endif %} <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+    {% if recent.size > 1 %}
+      <div class="recent-controls" hidden>
+        <button type="button" class="recent-toggle" data-play="{% if page.lang == 'zh' %}自动播放{% else %}Play{% endif %}" data-pause="{% if page.lang == 'zh' %}暂停轮播{% else %}Pause{% endif %}"></button>
+        <div class="recent-nav">
+          <button type="button" class="recent-prev" aria-label="{% if page.lang == 'zh' %}上一篇{% else %}Previous publication{% endif %}">‹</button>
+          {% for paper in recent %}
+            <button type="button" class="recent-dot" aria-label="{% if page.lang == 'zh' %}第 {{ forloop.index }} 篇，{{ paper.title_zh | escape }}{% else %}{{ forloop.index }} of {{ recent.size }}, {{ paper.title | escape }}{% endif %}"></button>
+          {% endfor %}
+          <button type="button" class="recent-next" aria-label="{% if page.lang == 'zh' %}下一篇{% else %}Next publication{% endif %}">›</button>
+        </div>
+        <span class="recent-count" aria-live="off" aria-atomic="true"></span>
+      </div>
+    {% endif %}
+  </section>
+  {% if recent.size > 1 %}<script src="{{ '/assets/js/recent-publications.js' | relative_url }}" defer></script>{% endif %}
+{% endif %}

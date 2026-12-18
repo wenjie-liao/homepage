@@ -27,7 +27,7 @@ Please consult my [university faculty profile](https://faculty.swjtu.edu.cn/liao
 
 ## Academic profiles
 
-- [中文主页](https://faculty.swjtu.edu.cn/liaowj/)
+- [学校个人主页](https://faculty.swjtu.edu.cn/liaowj/)
 - [Google Scholar](https://scholar.google.com/citations?user=aE1me5sAAAAJ&hl=zh-CN)
 - [GitHub](https://github.com/wenjie-liao)
 - [ORCID](https://orcid.org/0000-0002-9309-0054)

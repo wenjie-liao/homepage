@@ -4,8 +4,8 @@
 
 - 公开源码：[wenjie-liao/homepage](https://github.com/wenjie-liao/homepage)
 - 网站地址：[英文首页](https://wenjie-liao.github.io/homepage/) · [中文首页](https://wenjie-liao.github.io/homepage/zh/)；部署状态以仓库 Actions 记录为准。
-- 内容包括首页、三个研究专题、23 篇论文、软件与模型、4 门课程与 33 个教学主题、学术经历及联系方式。
-- 支持对应页面的中英文切换、移动端布局和深浅色切换。首页学术入口包括学校中文主页、Google Scholar、GitHub 和 ORCID。
+- 内容包括首页、三个研究专题、24 篇论文、软件与模型、4 门课程与 33 个教学主题、学术经历及联系方式。
+- 支持对应页面的中英文切换、移动端布局和深浅色切换。首页学术入口包括学校个人主页、Google Scholar、GitHub 和 ORCID。
 
 ## 本地预览
 
@@ -41,7 +41,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\preview.ps1 -Rebuild
 
 英文页面从 `/` 开始，中文页面位于 `/zh/`。同一页面的两个版本共享 `translation_key`，分别设置 `lang: en` 和 `lang: zh`；内部链接通过 `relative_url` 适配项目站前缀。
 
-论文页面与研究专题共同读取 `_data/publications.json`，`_bibliography/papers.bib` 为引用导出副本。三个专题当前分别收录 18、5、6 篇，可交叉归类。论文年份采用正式期刊卷期年份，按 `sort_key` 降序排列。教学页面共同读取 4 门课程、33 个主题的双语数据。详见 [内容维护指南](docs/CONTENT-GUIDE-ZH.md)。
+首页、论文页面与研究专题共同读取 `_data/publications.json`，`_bibliography/papers.bib` 为引用导出副本。三个专题当前分别收录 19、6、6 篇，可交叉归类。中英文首页轮播、论文列表和研究专题统一按首次在线发表时间 `online_date` 从新到旧排列。首页展示前 5 篇及其方法图，列表按上线年份分组，期刊信息保留正式卷期年份。教学页面共同读取 4 门课程、33 个主题的双语数据。详见 [内容维护指南](docs/CONTENT-GUIDE-ZH.md)。
 
 ## 检查与打包
 

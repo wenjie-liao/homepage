@@ -33,7 +33,7 @@ I am a researcher at Southwest Jiaotong University. I received my PhD from Tsing
   <a class="action-secondary" href="mailto:liaowj@swjtu.edu.cn">Email me</a>
 </div>
 <div class="profile-links">
-  <a href="https://faculty.swjtu.edu.cn/liaowj/" lang="zh-CN">中文主页</a>
+  <a href="https://faculty.swjtu.edu.cn/liaowj/" lang="zh-CN">学校个人主页</a>
   <a href="https://scholar.google.com/citations?user=aE1me5sAAAAJ&amp;hl=zh-CN" lang="en">Google Scholar</a>
   <a href="https://github.com/wenjie-liao">GitHub</a>
   <a href="https://orcid.org/0000-0002-9309-0054">ORCID</a>
@@ -51,6 +51,8 @@ I am a researcher at Southwest Jiaotong University. I received my PhD from Tsing
   {% endfor %}
   </div>
 </section>
+
+{% include recent-publication.html %}
 
 <section class="platform-feature" aria-labelledby="platform-heading">
   <div><p class="eyebrow">From research to engineering</p><h2 id="platform-heading">AI-structure Copilot</h2><p>My research contributes to an AI-driven design platform for building structures, connecting intelligent design methods with engineering practice.</p></div>

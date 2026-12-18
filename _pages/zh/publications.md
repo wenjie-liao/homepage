@@ -17,4 +17,4 @@ nav_order: 2
 
 {% include publication-list.html %}
 
-<div class="reading-note"><h2>学术主页</h2><p>更多学术信息可参阅<a href="https://faculty.swjtu.edu.cn/liaowj/">中文主页</a>和 <a href="https://orcid.org/0000-0002-9309-0054">ORCID</a>。</p></div>
+<div class="reading-note"><h2>学术主页</h2><p>更多学术信息可参阅<a href="https://faculty.swjtu.edu.cn/liaowj/">学校个人主页</a>和 <a href="https://orcid.org/0000-0002-9309-0054">ORCID</a>。</p></div>

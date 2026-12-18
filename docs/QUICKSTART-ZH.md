@@ -9,7 +9,7 @@
 3. 按仓库协作规则提交修改并合并到 `main`。推送到 `main` 或 `master` 会触发发布；也可在 **Actions → Build and deploy personal website → Run workflow** 选择相应分支。
 4. 等待 `build` 和 `deploy` 均成功，再打开部署记录中的网址。
 
-默认网站地址为 [英文首页](https://wenjie-liao.github.io/homepage/) 与 [中文首页](https://wenjie-liao.github.io/homepage/zh/)。发布后核对导航、对应页面语言切换、论文方法图和教学大纲。当前有 23 篇论文，三个主题分别收录 18、5、6 篇，可交叉归类；教学页有 4 门课程、33 个主题。About 的英文源文件是 `_pages/cv.md`，网页地址为 `/about/`。
+默认网站地址为 [英文首页](https://wenjie-liao.github.io/homepage/) 与 [中文首页](https://wenjie-liao.github.io/homepage/zh/)。发布后核对导航、对应页面语言切换、首页最新 5 篇论文的图片轮播与详情链接、论文方法图和教学大纲。当前有 24 篇论文，三个主题分别收录 19、6、6 篇，可交叉归类。教学页有 4 门课程、33 个主题。About 的英文源文件是 `_pages/cv.md`，网页地址为 `/about/`。
 
 Pull Request 和 `init` 分支只构建检查；其他分支上的手动运行也不发布。仓库无需 `gh-pages` 分支。工作流使用 GitHub 自动提供的 `GITHUB_TOKEN`，网站源码中不保存个人访问令牌。
 
@@ -38,7 +38,7 @@ python scripts/check-privacy.py --site _site
 
 `Gemfile.lock` 固定依赖版本，应随源码提交。从 Windows 更新依赖时保留 Linux 平台记录；必要时运行 `bundle lock --add-platform x86_64-linux`，再验证构建。
 
-论文网页事实只在 `_data/publications.json` 维护，BibTeX 为引用导出副本。修改日期时同步维护 `sort_key`；教学双语内容统一维护在 `_data/teaching.json`。文件对应关系见 [内容维护指南](CONTENT-GUIDE-ZH.md)。
+论文网页事实只在 `_data/publications.json` 维护，BibTeX 为引用导出副本。首次在线发表时间填写在 `online_date`，首页轮播和论文列表据此排序。教学双语内容统一维护在 `_data/teaching.json`。文件对应关系见 [内容维护指南](CONTENT-GUIDE-ZH.md)。
 
 ## 公开仓库的隐私边界
 

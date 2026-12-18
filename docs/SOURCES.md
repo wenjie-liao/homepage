@@ -11,7 +11,7 @@ Personal-profile sources were checked on 2026-11-27. Publication metadata and me
 | ORCID | [StructGAN-Hybrid paper](https://doi.org/10.1002/eqe.3862) and [data enhancement paper](https://journals.sagepub.com/doi/10.1177/13694332251353614) |
 | Portrait | [University portrait asset](https://faculty.swjtu.edu.cn/_resources/group1/M00/00/4D/wKi3F2bOyP-AdWR-AAFT5guPlMw859.png) |
 | Research overview | [University research image](https://faculty.swjtu.edu.cn/_resources/group1/M00/00/59/wKi3FmiySTqAOitXAAMj9tvfg78542.png) |
-| Publication titles, complete author lists, affiliation mappings, journals, years and DOIs | The 23 papers supplied by Wenjie Liao; first pages and author-affiliation footnotes were checked |
+| Publication titles, complete author lists, affiliation mappings, journals, years and DOIs | The 24 supplied papers, including the author and affiliation notes on their first pages |
 | Research summaries and theme assignments | Original editorial summaries and classifications based on the supplied papers |
 | Representative method figures | Figures extracted from the supplied papers, with their original figure numbers and DOI attribution displayed on the site |
 | Four courses and 33 outline topics, grouped into two undergraduate and two graduate courses | Locally supplied materials in `assets/teaching/`: PDF and presentation covers and outlines, assignment themes, and embedded slide data in interactive HTML lessons |
@@ -21,9 +21,15 @@ The site uses “Associate Research Professor”, following the university biogr
 
 ## Publication records and dates
 
-`_data/publications.json` is the single source of publication facts rendered by Publications and the research-theme pages. `_bibliography/papers.bib` is an exported citation copy, not a separate source for the web pages. The collection contains 23 distinct supplied papers. Current theme counts are 18 for generative design, 5 for structural optimization, and 6 for seismic performance and resilience; papers can belong to multiple themes. These counts describe this collection, not a claim about the author's complete publication record.
+`_data/publications.json` supplies the homepage, Publications, and the research themes. `_bibliography/papers.bib` is an exported citation copy. The collection contains 24 distinct papers. The themes include 19 papers on generative design, 6 on structural optimization, and 6 on seismic performance and resilience. Papers may appear under multiple themes.
 
-Publication years follow the formal journal issue printed in the supplied paper. They can differ from the filename, copyright year, DOI year, and online publication year. In particular, two Engineering Structures papers belong to 2027 volumes. `online_date` is displayed only when explicitly verified. A January 1 value with year-only precision is a sorting placeholder and is not displayed as an exact publication date. An acceptance date is not treated as an online publication date. The list is sorted by `sort_key` in descending order. This key concatenates the formal journal year, a hyphen, and the verified `online_date` when available, otherwise `date`. For example, `2027-2026-10-09` belongs to the 2027 journal-year group and uses 2026-10-09 within that group. The key is internal and is updated whenever its source year or date changes.
+The [Chen et al. paper on shear wall design evaluation](https://doi.org/10.1177/13694332261513392) was added on 2026-12-18. Its title page identifies Wenjie Liao as corresponding author. Figure 1 on page 3 illustrates the evaluation method. [Crossref](https://api.crossref.org/works/10.1177/13694332261513392) records online publication on 2026-12-01 and lists no volume or issue at the time of review. The entry uses the online year until an issue is assigned. Both homepages show the five papers with the most recent verified online publication dates, each with its method figure.
+
+The carousel, publications page and research themes sort by `online_date` in descending order. Year headings use the online year. The journal line retains the bibliographic year. Two Engineering Structures papers appeared online in 2026 and belong to 2027 volumes.
+
+For dates missing from the supplied papers, the [2019](https://api.crossref.org/works/10.1002/eqe.3218), [2020](https://api.crossref.org/works/10.1177/1077546320933756), [2022](https://api.crossref.org/works/10.1002/eqe.3632) and [2023](https://api.crossref.org/works/10.1002/eqe.3862) records provide Crossref `published-online` dates. [Sage](https://journals.sagepub.com/doi/10.1177/13694332251353614) gives 1 July 2025 for the paper on data enhancement.
+
+Two papers have reduced date precision. The [photovoltaic support paper](https://doi.org/10.1016/j.engstruct.2026.124141) was accepted in November 2026 and the published PDF was available that month. The [2024 paper on data representation](https://doi.org/10.1016/j.engstruct.2024.118500) was accepted in June and available by early July. Their [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1016/j.engstruct.2026.124141) [records](https://api.openalex.org/works/https://doi.org/10.1016/j.engstruct.2024.118500) give dates that coincide with DOI registration. [OpenAlex may estimate publication dates from DOI registration](https://help.openalex.org/data/works/attributes/), so the site displays only `2026-11` and `2024` respectively until the exact online dates can be confirmed.
 
 ## Images and local source material
 
@@ -50,7 +56,7 @@ Course codes follow the supplied course-information materials. Detailed reconcil
 
 The English site keeps its original routes beginning at `/`; Chinese pages mirror them under `/zh/`. Both versions are built as static pages. Each page declares `lang: en` or `lang: zh`, and paired pages share a `translation_key` so that the language switch links to the corresponding page. Chinese page sources are in `_pages/zh/`; the same publication and teaching records serve both languages. The publication fields `title_zh`, `summary_zh`, and `figure_caption_zh` contain editorial translations, with the English published title retained for identification.
 
-Homepage external links are the university Chinese profile, Google Scholar, GitHub, and ORCID. The English university profile remains a provenance source for previously checked biography facts. Typography uses local system CJK sans-serif fallbacks for Chinese and common system sans-serif fonts for English.
+The homepage and footer link to the university faculty profile (“学校个人主页”), Google Scholar, GitHub, and ORCID. The English university profile remains a provenance source for previously checked biography facts. Typography uses local system CJK sans-serif fallbacks for Chinese and common system sans-serif fonts for English.
 
 Citation counts, patent totals, awards, current student names, and admission quotas have not been added. A future CV may be published separately when Wenjie Liao supplies and approves it for public use, after reviewing its contents and metadata for private information.
 

@@ -1,6 +1,6 @@
 # 内容维护指南
 
-当前网站整理了本人提供的 23 篇论文。论文事实、分类和方法图信息统一维护，Publications 与三个研究专题共享同一份数据。Teaching 根据本地教学材料整理 4 门课程（2 门本科生课程、2 门研究生课程），共 33 个主题。网站以静态页面提供完整中英文版本，英文沿用原路径，中文使用 `/zh/` 镜像。
+当前网站整理了本人提供的 24 篇论文。中英文首页、Publications 与三个研究专题共享同一份论文数据。Teaching 根据本地教学材料整理 4 门课程（2 门本科生课程、2 门研究生课程），共 33 个主题。网站以静态页面提供完整中英文版本，英文沿用原路径，中文使用 `/zh/` 镜像。
 
 ## 文件对应关系
 
@@ -33,7 +33,7 @@
 
 英文页面设置 `lang: en`，中文页面设置 `lang: zh`。同一页面的两个版本必须使用相同 `translation_key`，例如首页均为 `home`，论文页均为 `publications`。导航中的语言开关根据该标识查找另一语言的对应页。新增页面时同时创建译版，核对两个 `permalink`、`translation_key` 和各自的导航顺序。中文正文维护在 `_pages/zh/`；英文研究专题仍在 `_projects/`。
 
-两种语言共享论文与课程数据，不复制两套事实记录。中文论文显示译题，同时保留英文正式题名；作者姓名、单位和期刊名按文献原文显示。首页外链使用学校中文主页、Google Scholar、GitHub 与 ORCID。
+两种语言共享论文与课程数据，不复制两套事实记录。中文论文显示译题，同时保留英文正式题名；作者姓名、单位和期刊名按文献原文显示。首页外链使用学校个人主页、Google Scholar、GitHub 与 ORCID。
 
 ## 维护论文数据
 
@@ -43,25 +43,26 @@
 | --- | --- |
 | `id` | 唯一且稳定的英文标识，供页面锚点和方法图文件名使用 |
 | `title`、`journal`、`doi` | 按实际论文记录；DOI 保存标识本身，不附加网址前缀 |
-| `authors` | 按原文顺序列出所有作者；每人的 `affiliations` 引用本文单位编号 |
+| `authors` | 按原文顺序列出所有作者。每人的 `affiliations` 引用本文单位编号，原文明确标注的通讯作者可加 `corresponding: true` |
 | `affiliations` | 用 `id` 和 `text` 记录单位；ASCE 作者脚注可能包含职称和多个单位，应逐项对应 |
-| `year` | 采用正式期刊卷期年份，不按本地文件名、版权年或 DOI 中的年份猜测 |
-| `date`、`date_precision` | 用于排序；只知道年份时填 `YYYY-01-01` 并设 `date_precision` 为 `year`，不把占位日期显示为精确发表日 |
-| `online_date` | 只填写原文已明确核实的上线日期；接受日期不能代替上线日期 |
-| `sort_key` | `期刊年-排序日期`，其中排序日期优先取 `online_date`，缺省时取 `date`；修改年份或日期后同步更新 |
+| `year` | 采用正式期刊卷期年份。在线优先发表且尚无正式卷期时，暂用核实的在线发表年份，待编入正式卷期后更新 |
+| `date`、`date_precision` | 原有书目日期和精度，仅保留作参考。网页排序不使用这些字段 |
+| `online_date` | 全站论文排序依据。优先核对原文或出版方的首次上线日期、Crossref 的 `published-online`。用 `YYYY-MM-DD` 字符串表示，精度不足时保留 `YYYY-MM` 或 `YYYY`。录用日、DOI 登记日和卷期日期都不能直接作为上线日 |
 | `title_zh` | 忠实翻译论文题名；不覆盖 `title` 中的正式英文题名 |
 | `summary`、`summary_zh` | 原创中英文研究简介；英文约 55–80 词，概括研究问题、方法与有依据的贡献，两种语言保持事实一致 |
 | `themes` | 从以下三个主题中选择一项或多项 |
 | `figure`、`figure_caption`、`figure_caption_zh`、`figure_number` | 共享方法图路径、中英文简短图注和原论文图号；图应优先展示工作流程、框架或核心机制 |
 
-正式卷期年和上线年可以不同。例如，已核对的部分 Engineering Structures 论文于 2026 年上线，但归入 2027 年卷期。网页按 `sort_key` 降序排列：先按正式期刊年分组，同年内按已核实的 `online_date` 排序，无上线日期时使用 `date`。例如 `2027-2026-10-09` 表示归入 2027 年卷期、在该组内按 2026-10-09 排序。该内部排序键不显示在网页中。
+中英文首页的“最新在线论文”由 `_includes/recent-publication.html` 按 `online_date` 降序取前 5 篇，复用论文的题名、期刊、方法图和双语图注。更新论文数据后重新构建即可。点击图片或标题可跳转到当前语言的论文详情。
+
+论文列表和研究专题同样按 `online_date` 降序排列，按上线年份分组。例如，光伏支架论文和独栋住宅论文都编入 2027 年卷期，在网页中归入 2026 年在线发表的论文。只知道月份的记录排在当月有明确日期的记录之后，只知道年份的记录排在该年末尾。完全无法确认上线时间时省略 `online_date`，论文列在“在线发表日期待确认”组，不参与首页轮播。
 
 当前分类如下，交叉归类不会增加独立论文总数：
 
 | 主题标识 | 方向 | 当前篇数 |
 | --- | --- | --- |
-| `generative-design` | 生成式 AI 结构设计 | 18 |
-| `structural-optimization` | 智能结构优化 | 5 |
+| `generative-design` | 生成式 AI 结构设计 | 19 |
+| `structural-optimization` | 智能结构优化 | 6 |
 | `seismic-resilience` | 抗震性能与韧性 | 6 |
 
 ## 方法图、研究图片和全文
@@ -97,7 +98,7 @@ Teaching 的两种语言页面共同读取 `_data/teaching.json`，按 `level` �
 
 ## 页脚链接与访问次数
 
-中英文页脚链接由 `_config.yml` 的 `footer_text` 和 `footer_text_zh` 维护，顺序为中文主页、Google Scholar、GitHub、ORCID。ORCID 后的“浏览次数 / Total views”使用[不蒜子](https://busuanzi.ibruce.info/)的站点累计 PV，刷新或访问不同页面都会计入次数，不是独立访客数。计数按服务的站点口径聚合；同一主机下其他接入不蒜子的项目可能共用站点统计。
+中英文页脚链接由 `_config.yml` 的 `footer_text` 和 `footer_text_zh` 维护，顺序为学校个人主页、Google Scholar、GitHub、ORCID。ORCID 后的“浏览次数 / Total views”使用[不蒜子](https://busuanzi.ibruce.info/)的站点累计 PV，刷新或访问不同页面都会计入次数，不是独立访客数。计数按服务的站点口径聚合；同一主机下其他接入不蒜子的项目可能共用站点统计。
 
 `enable_visitor_counter: true` 开启显示。正式 GitHub Actions 构建使用 `JEKYLL_ENV=production`，才加载第三方计数脚本；默认本地预览不请求计数服务。数字加载前、服务不可用或被浏览器拦截时显示“—”，不填充虚假数量。服务接入前的历史访问不能由本仓库还原。浏览器会向不蒜子服务发起请求；此功能不需要在仓库保存 API key。设置为 `false` 可同时关闭显示和脚本加载。
 
@@ -124,4 +125,4 @@ al-folio 核心模板由版本化 gem 提供，常规维护优先修改正文、
 
 中文排版通过 `_sass/_personal.scss` 中的系统黑体类字体栈回退（如苹方、微软雅黑、Noto Sans CJK），英文使用系统通用无衬线字体。修改字体时检查头像下中文姓名、英文姓名及中英文正文，避免两种语言互相覆盖字体设置。
 
-个人基本信息来源于[西南交通大学英文主页](https://faculty.swjtu.edu.cn/liaowj/en/index.htm)和[中文主页](https://faculty.swjtu.edu.cn/liaowj/zh_CN/index.htm)；论文信息以本人提供的原文为依据。后续内容更新以核验资料和本人确认为准。
+个人基本信息来源于[西南交通大学英文主页](https://faculty.swjtu.edu.cn/liaowj/en/index.htm)和[学校个人主页](https://faculty.swjtu.edu.cn/liaowj/zh_CN/index.htm)；论文信息以本人提供的原文为依据。后续内容更新以核验资料和本人确认为准。
