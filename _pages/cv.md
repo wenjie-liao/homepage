@@ -31,4 +31,4 @@ I am **Wenjie Liao (廖文杰)**, an Associate Research Professor in the School 
 - Junior Editorial Board, _Smart Construction_ (since 2024).
 - National technical working group corresponding to ISO/TC 59/SC 20 (since 2024).
 
-Further information is available on my [中文主页](https://faculty.swjtu.edu.cn/liaowj/).
+Further information is available on my [学校个人主页](https://faculty.swjtu.edu.cn/liaowj/).

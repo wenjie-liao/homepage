@@ -33,7 +33,7 @@ latest_posts:
   <a class="action-secondary" href="mailto:liaowj@swjtu.edu.cn">邮件联系</a>
 </div>
 <div class="profile-links">
-  <a href="https://faculty.swjtu.edu.cn/liaowj/" lang="zh-CN">中文主页</a>
+  <a href="https://faculty.swjtu.edu.cn/liaowj/" lang="zh-CN">学校个人主页</a>
   <a href="https://scholar.google.com/citations?user=aE1me5sAAAAJ&amp;hl=zh-CN" lang="en">Google Scholar</a>
   <a href="https://github.com/wenjie-liao">GitHub</a>
   <a href="https://orcid.org/0000-0002-9309-0054">ORCID</a>
@@ -51,6 +51,8 @@ latest_posts:
   {% endfor %}
   </div>
 </section>
+
+{% include recent-publication.html %}
 
 <section class="platform-feature" aria-labelledby="platform-heading">
   <div><p class="eyebrow">从研究到工程应用</p><h2 id="platform-heading">AI-structure Copilot</h2><p>我的研究参与支持了建筑结构智能设计平台的开发，将智能设计方法与工程实践相连接。</p></div>

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "cgi"
+require "date"
 require "uri"
 require "pathname"
 require "json"
@@ -63,6 +64,27 @@ papers = JSON.parse(File.read(data_file, encoding: "UTF-8"))
 abort "Publication data must be a nonempty array" unless papers.is_a?(Array) && !papers.empty?
 ids = papers.map { |paper| paper.fetch("id") }
 errors << "Duplicate publication IDs in data" unless ids.uniq.length == ids.length
+# ISO dates sort chronologically, including records known only to a month or year.
+online_dates = papers.to_h { |paper| [paper.fetch("id"), paper["online_date"]] }
+online_dates.compact.each do |id, value|
+  parts = value.to_s.split("-").map(&:to_i)
+  unless value.to_s.match?(/\A\d{4}(?:-\d{2}(?:-\d{2})?)?\z/) && Date.valid_date?(parts[0], parts[1] || 1, parts[2] || 1)
+    errors << "Invalid online date for #{id}"
+  end
+end
+recent = papers.select { |paper| paper["online_date"] }.sort_by { |paper| paper["online_date"] }.reverse.first(5)
+["", "zh/"].each do |locale|
+  home = File.join(root, locale, "index.html")
+  next unless File.file?(home)
+  section = File.read(home, encoding: "UTF-8")[%r{<section\b[^>]*class=["']recent-publication["'][^>]*>.*?</section>}m].to_s
+  links = section.scan(/href=["']([^"']+#paper-[^"']+)["']/).flatten
+  images = section.scan(/<img\b[^>]*src=["']([^"']+)["']/).flatten
+  expected_links = recent.map { |paper| "#{prefix}/#{locale}publications/#paper-#{paper.fetch('id')}" }
+  expected_images = recent.map { |paper| "#{prefix}#{paper['figure']}" }
+  errors << "Incorrect recent paper links or order in #{locale}index.html" unless links == expected_links
+  errors << "Incorrect recent paper figures in #{locale}index.html" unless images == expected_images
+  errors << "Incorrect recent dates in #{locale}index.html" unless section.scan(/<time datetime="([^"]+)"/).flatten == recent.map { |paper| paper["online_date"] }
+end
 publication_pages = { "publications/index.html" => ids }
 papers.flat_map { |paper| paper.fetch("themes") }.uniq.each do |theme|
   publication_pages["research/#{theme}/index.html"] = papers.select { |paper| paper.fetch("themes").include?(theme) }.map { |paper| paper.fetch("id") }
@@ -74,7 +96,18 @@ publication_pages.each do |relative, expected_ids|
     errors << "Missing publication listing: #{relative}"
     next
   end
-  listed_ids = File.read(file, encoding: "UTF-8").scan(/\bid=["']paper-([^"']+)["']/).flatten
+  html = File.read(file, encoding: "UTF-8")
+  listed_ids = html.scan(/\bid=["']paper-([^"']+)["']/).flatten
+  dates = listed_ids.map { |id| online_dates[id].to_s }
+  errors << "Incorrect online publication order in #{relative}" unless dates == dates.sort.reverse
+  year = nil
+  html.scan(/\bid=["'](year|paper)-([^"']+)["']/).each do |kind, id|
+    if kind == "year"
+      year = id
+    elsif year != (online_dates[id]&.slice(0, 4) || "unknown")
+      errors << "Incorrect online publication year for #{id} in #{relative}"
+    end
+  end
   expected_ids.each do |id|
     count = listed_ids.count(id)
     errors << "Expected publication #{id} exactly once in #{relative}, found #{count}" unless count == 1

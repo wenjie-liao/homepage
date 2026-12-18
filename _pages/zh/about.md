@@ -31,4 +31,4 @@ nav_order: 5
 - 《Smart Construction》青年编委（2024年至今）。
 - ISO/TC 59/SC 20 国内技术对口工作组成员（2024年至今）。
 
-更多信息请参阅我的[中文主页](https://faculty.swjtu.edu.cn/liaowj/)。
+更多信息请参阅我的[学校个人主页](https://faculty.swjtu.edu.cn/liaowj/)。
